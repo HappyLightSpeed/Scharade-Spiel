@@ -34,6 +34,9 @@
       <section class="top-section">
         <h1 class="title">Scharade Spiel</h1>
         <p class="description">Willkommen zum Scharade Spiel! Hier kannst du entweder ein neues Spiel starten oder Begriffe eintragen.</p>
+        <p class="description">
+          Erst <span id="begriffe-anzahl">0</span> Begriffe von Nutzern eingetragen. Da kommen noch mehr.
+        </p>
       </section>
 
       <section class="middle-section">
@@ -60,6 +63,58 @@
     
   </div>
 
+  <script>
+    // Zahl der Anzahl Begriffe laden, 1x pro Tag
+    document.addEventListener('DOMContentLoaded', async () => {
+      const anzahlSpan = document.getElementById('begriffe-anzahl');
+      if (!anzahlSpan) return;
+
+      const LOCAL_KEY = 'begriffe_anzahl_cache_v1';
+      let anzahl = 0;
+      let needsFetch = true;
+
+      // 1) Versuche, den Wert aus dem Cache (für heute) zu laden
+      try {
+        const cache = JSON.parse(localStorage.getItem(LOCAL_KEY));
+        const heute = new Date().toISOString().slice(0, 10); // z.B. "2026-03-16"
+
+        if (cache && cache.date === heute && typeof cache.anzahl === 'number') {
+          anzahl = cache.anzahl;
+          needsFetch = false;
+        }
+      } catch (e) {
+        // Wenn localStorage kaputt ist / JSON fehlerhaft, einfach neu fetchen
+      }
+
+      // 2) Nur wenn nötig, einmal pro Tag vom Server holen
+      if (needsFetch) {
+        try {
+          const res = await fetch('/api/begriff/begriffAnzahl.php');
+          if (!res.ok) throw new Error('Netzwerkfehler');
+
+          const data = await res.json();
+          if (data.status === 'success' && typeof data.anzahl === 'number') {
+            anzahl = data.anzahl;
+            // Im Cache für heute speichern
+            localStorage.setItem(
+              LOCAL_KEY,
+              JSON.stringify({
+                date: new Date().toISOString().slice(0, 10),
+                anzahl,
+              }),
+            );
+          } else {
+            console.error('Unerwartete Antwort für Begriffsanzahl:', data);
+          }
+        } catch (err) {
+          console.error('Fehler beim Laden der Begriffsanzahl:', err);
+        }
+      }
+
+      // 3) Zahl ins DOM schreiben (egal ob aus Cache oder frisch geladen)
+      anzahlSpan.textContent = anzahl.toString();
+    });
+  </script>
 
 </body>
 </html>
