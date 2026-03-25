@@ -10,10 +10,13 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
+header('Content-Type: application/json');
+
 // If they are logged in, return user data
 echo json_encode([
     "status" => "success",
     "user_id" => $_SESSION['user_id'],
-    "email" => $_SESSION['email']
+    "email" => $_SESSION['email'],
+    "username" => $_SESSION['username'] ?? ''
 ]);
 ?>

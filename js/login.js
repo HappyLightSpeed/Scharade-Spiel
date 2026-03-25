@@ -6,7 +6,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   const password = document.getElementById("password").value.trim();
 
   try {
-    const response = await fetch("../api/login.php", {
+    const response = await fetch("../api/auth/login.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, email, password })
@@ -20,7 +20,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
       localStorage.setItem("username", result.username);
 
       alert("Login erfolgreich!");
-      window.location.href = "../html/begriffEintragen.html";
+      window.location.href = "../html/begriff-eintragen.html";
     } else {
       alert(result.message || "Login fehlgeschlagen.");
     }

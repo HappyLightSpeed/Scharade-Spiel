@@ -46,10 +46,10 @@
       <section class="bottom-section">
         <!-- Buttons und Eingabefelder -->
         <div class="slot">
-          <a href="html/spiel/1_AuswahlSpielmodus.html"><button class="btn-link" title="Auswahl Spielmodus">Scharade spielen</button></a>
+          <a href="html/spiel/auswahl-spielmodus.html"><button class="btn-link" title="Auswahl Spielmodus">Scharade spielen</button></a>
         </div>
         <div class="slot">
-          <a href="html/begriffEintragen.html"><button class="btn-link" title="Begriffe eintragen">Begriffe eintragen der DB</button></a>
+          <a href="html/begriff-eintragen.html"><button class="btn-link" title="Begriffe eintragen">Begriffe eintragen der DB</button></a>
         </div>
       </section>
 
@@ -89,7 +89,7 @@
       // 2) Nur wenn nötig, einmal pro Tag vom Server holen
       if (needsFetch) {
         try {
-          const res = await fetch('/api/begriff/begriffAnzahl.php');
+          const res = await fetch('/api/begriffe/count.php');
           if (!res.ok) throw new Error('Netzwerkfehler');
 
           const data = await res.json();

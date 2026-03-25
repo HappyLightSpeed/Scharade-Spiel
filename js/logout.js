@@ -2,7 +2,7 @@ document.getElementById("logoutBtn").addEventListener("click", async (e) => {
   e.preventDefault();
 
   try {
-    const response = await fetch("../api/logout.php", {
+    const response = await fetch("../api/auth/logout.php", {
       method: "POST",
       credentials: "include",
     });

@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     try {
-      const res = await fetch('/api/begriff-eintragen.php', {
+      const res = await fetch('/api/begriffe/create.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -55,3 +55,4 @@ document.addEventListener('DOMContentLoaded', () => {
     feedbackText.classList.remove('hidden');
   });
 });
+

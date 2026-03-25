@@ -1,6 +1,6 @@
 async function checkAuth() {
   try {
-    const response = await fetch("../api/protected.php", {
+    const response = await fetch("../api/auth/protected.php", {
       credentials: "include",
     });
 
@@ -8,13 +8,20 @@ async function checkAuth() {
       window.location.href = "../html/login.html";
       return false;
     }
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
 
     const result = await response.json();
+    if (result.status !== "success") {
+      throw new Error("Ungültige API-Antwort");
+    }
 
     // Display user data in the protected content div (protected.html)
     const protectedContent = document.getElementById("protectedContent");
+    const username = result.username || "User";
     protectedContent.innerHTML = `
-      <h2>Welcome, ${result.username}!</h2>
+      <h2>Welcome, ${username}!</h2>
       <p>Deine email ist: ${result.email}</p>
       <p>Deine user ID ist: ${result.user_id}</p>
     `;

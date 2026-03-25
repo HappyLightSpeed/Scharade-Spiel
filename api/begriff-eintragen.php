@@ -2,7 +2,7 @@
 // api/begriff-eintragen.php
 
 header('Content-Type: application/json');
-require_once 'config/db.php';
+require_once '../system/config.php';
 
 try {
     $input = json_decode(file_get_contents('php://input'), true);

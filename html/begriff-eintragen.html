@@ -11,15 +11,12 @@
 
 <body>
   <div class="app-container">
-
     <header class="app-header">
       <a href="/index.html"><img src="/0_media/bilder/Logo Happy Scharade V1 white.svg" alt="Logo von Happy Scharade" class="logo" /></a>
-
       <nav class="user-nav">
         <div class="user-info hidden">
           Angemeldet als: <span id="username-display"></span>
         </div>
-
         <a href="/html/login.html"><button class="login-btn" title="Login">Login</button></a>
         <button id="logoutBtn" class="logout-btn hidden" title="Logout">Logout</button>
       </nav>
@@ -27,7 +24,6 @@
 
     <main class="main-section">
       <div class="main-content-wrapper">
-
         <section class="top-section">
           <h1 class="title">Begriff eintragen</h1>
           <p class="description">Der Begriff wird der Datenbank hinzugefügt, mit der alle spielen können.</p>
@@ -46,7 +42,6 @@
           <div class="slot">
             <input type="text" class="input-field" id="begriffInput" placeholder="Begriff eingeben" aria-label="Begriff eingeben" />
           </div>
-
           <div class="dropdown-wrapper">
             <button class="btn-dropdown" onclick="toggleDropdown()">
               <span id="dropdown-label">Kategorie auswählen</span>
@@ -56,15 +51,12 @@
               <p>Kategorien werden geladen ...</p>
             </div>
           </div>
-
           <div class="slot">
             <button id="submitBegriff" class="btn-confirm" title="Eingabe bestätigen">Bestätigen</button>
           </div>
-
           <div class="slot">
             <a href="/index.html"><button class="btn-cancel" title="Zurück">Home</button></a>
           </div>
-
         </section>
       </div>
     </main>
@@ -74,14 +66,13 @@
       <p>© 2025 by HappyLight</p>
       <a href="/html/datenschutz.html">Datenschutz</a>
     </footer>
-
   </div>
 
-  <script src="/js/checkLogin.js"></script>
+  <script src="/js/check-login.js"></script>
   <script src="/js/logout.js"></script>
-  <script src="/js/menuDropDown.js"></script>
+  <script src="/js/menu-dropdown.js"></script>
   <script src="/js/ladeKategorien.js"></script>
-  <script src="/js/begriffEintragen.js"></script>
-  
+  <script src="/js/begriff-eintragen.js"></script>
 </body>
 </html>
+

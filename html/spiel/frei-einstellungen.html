@@ -11,13 +11,8 @@
 
 <body>
   <div class="app-container">
-
-    <!-- header -->
     <header class="app-header">
-      <!-- Logo -->
       <a href="/index.html"><img src="/0_media/bilder/Logo Happy Scharade V1 white.svg" alt="Logo von Happy Scharade" class="logo"/></a>
-
-      <!-- Login -->
       <nav class="user-nav">
         <div class="user-info hidden">
           Angemeldet als: <span id="username-display"></span>
@@ -26,37 +21,25 @@
         <button id="logoutBtn" class="logout-btn hidden" title="Logout">Logout</button>
       </nav>
     </header>
-    
-    <!-- main -->
+
     <main class="main-section">
       <div class="main-content-wrapper">
-
         <section class="top-section">
           <h1 class="title">Einstellungen</h1>
           <p class="description">Wähle aus der Liste deine gewünschten Kategorien für die angezeigten Begriffe. Oder leer lassen, dann erscheinen alle Begriffe.</p>
         </section>
-
-        <section class="middle-section">
-          <!-- Hier können Informationen, Spielstatus oder Anleitungen stehen -->
-        </section>
-
+        <section class="middle-section"></section>
         <section class="bottom-section">
-          <!-- Dropdown-Button -->
           <div class="dropdown-wrapper">
             <button class="btn-dropdown" onclick="toggleDropdown()">
               <span id="dropdown-label">Auswahl öffnen</span>
               <span class="dropdown-icon">▾</span>
             </button>
-
-            <div class="dropdown-menu hidden" id="kategorienContainer" data-typ="checkbox">
-              <!-- Kategorien werden per JS geladen -->
-            </div>
+            <div class="dropdown-menu hidden" id="kategorienContainer" data-typ="checkbox"></div>
           </div>
-
           <div class="slot">
             <button class="btn-confirm" title="Eingabe bestätigen" id="btnBestätigen">Bestätigen</button>
           </div>
-
         </section>
       </div>
     </main>
@@ -65,12 +48,11 @@
       <p>Made with lots of Swiss Chocolate</p>
       <p>© 2025 by HappyLight</p>
     </footer>
-
   </div>
 
-  <script src="/js/menuDropDown.js"></script>
+  <script src="/js/menu-dropdown.js"></script>
   <script src="/js/ladeKategorien.js"></script>
-  <script src="/js/selectedKategorien.js"></script>
-
+  <script src="/js/selected-kategorien.js"></script>
 </body>
 </html>
+

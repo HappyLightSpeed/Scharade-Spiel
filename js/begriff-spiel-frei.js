@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let cooldown = false;
   let keineBegriffeMehr = false;
 
-  // Mehrere Kategorien aus localStorage
   const kategorienArray = JSON.parse(localStorage.getItem('selectedKategorien') || '[]');
   const kategorieParam = kategorienArray.length > 0 ? kategorienArray.join(',') : '';
 
@@ -14,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (keineBegriffeMehr) return;
 
     try {
-      const url = `/api/begriff/begriffZufall.php?kategorie=${encodeURIComponent(kategorieParam)}&anzahl=7`;
+      const url = `/api/begriffe/random.php?kategorie=${encodeURIComponent(kategorieParam)}&anzahl=7`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('Fehler beim Laden der Begriffe');
       const data = await res.json();
@@ -65,15 +64,15 @@ document.addEventListener('DOMContentLoaded', () => {
     zeigeNaechstenBegriff();
     cooldown = true;
     nextBtn.disabled = true;
-
-    nextBtn.classList.add('btn-cooldown'); // Stil anwenden
+    nextBtn.classList.add('btn-cooldown');
 
     setTimeout(() => {
       cooldown = false;
       nextBtn.disabled = false;
-      nextBtn.classList.remove('btn-cooldown'); // Stil zurücksetzen
+      nextBtn.classList.remove('btn-cooldown');
     }, 5000);
   });
 
   ladeBegriffe();
 });
+
