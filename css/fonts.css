@@ -1,0 +1,19 @@
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-display: swap;
+    src: url('../assets/fonts/Inter-VariableFont_opsz,wght.woff2') format('woff2'),
+         url('../assets/fonts/Inter-VariableFont_opsz,wght.woff') format('woff'),
+         url('../assets/fonts/Inter-VariableFont_opsz,wght.eot') format('eot'),
+         url('../assets/fonts/Inter-VariableFont_opsz,wght.eot?#iefix') format('embedded-opentype');
+}
+
+@font-face {
+    font-family: 'Lexend Deca';
+    font-style: normal;
+    font-display: swap;
+    src: url('../assets/fonts/LexendDeca-VariableFont_wght.woff2') format('woff2'),
+         url('../assets/fonts/LexendDeca-VariableFont_wght.woff') format('woff'),
+         url('../assets/fonts/LexendDeca-VariableFont_wght.eot') format('eot'),
+         url('../assets/fonts/LexendDeca-VariableFont_wght.eot?#iefix') format('embedded-opentype');
+}

@@ -1,5 +1,18 @@
 /* Import Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter&family=Lexend:wght@600&display=swap');
+/* ---------- Reset & Variables ---------- */
+@import 'reset.css';
+@import 'variables.css';
+@import 'fonts.css';
+
+/* ---------- Special Styles ---------- */
+@import 'auth.css';
+@import 'special.css';
+@import 'buttons.css';
+@import 'subsites.css';
+@import 'icon.css';
+
+/* ---------- Base Styles ---------- */
 
 :root {
   --color-primary-bg: #4F1010;
@@ -29,7 +42,7 @@ html, body {
 
 body {
   background-color: var(--color-primary-bg);
-  background-image: url('/0_media/bilder/Vorhang%20Theater%20-%20Foto%20von%20DJ%20Paine%20auf%20Unsplash.jpg');
+  background-image: url('/assets/bilder/Vorhang%20Theater%20-%20Foto%20von%20DJ%20Paine%20auf%20Unsplash.jpg');
   background-size: cover;
   background-position: center;
   font-family: var(--font-body);

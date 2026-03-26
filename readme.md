@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./0_media/bilder/Logo%20Happy%20Scharade%20V1%20white.svg" alt="Scharade Logo" width="150">
+  <img src="./assets/bilder/Logo%20Happy%20Scharade%20V1%20white.svg" alt="Scharade Logo" width="150">
 </p>
 
 # 🎭 Scharade WebApp
