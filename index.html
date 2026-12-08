@@ -1,119 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scharade Spiel by HappyLight</title>
-  <link rel="icon" type="image/x-icon" href="/assets/bilder/Logo Happy Scharade V1.svg" />
-  <link rel="stylesheet" href="/css/style.css" />
-</head>
-
-<body>
-  <div class="app-container">
-    
-   <!-- header -->
-    <header class="app-header">
-      <a href="/index.html"><img src="/assets/bilder/Logo Happy Scharade V1 white.svg" alt="Logo von Happy Scharade" class="logo" /></a>
-
-      <!-- Login -->
-      <nav class="user-nav">
-        <div class="user-info hidden">
-          Angemeldet als: <span id="username-display"></span>
-        </div>
-
-        <a href="/html/login.html"><button class="login-btn" title="Login">Login</button></a>
-        <button id="logoutBtn" class="logout-btn hidden" title="Logout">Logout</button>
-      </nav>
-    </header>
-
-    <!-- main -->
-    <main class="main-section">
-      <div class="main-content-wrapper">
-
-      <section class="top-section">
-        <h1 class="title">Scharade Spiel</h1>
-        <p class="description">Willkommen zum Scharade Spiel! Hier kannst du entweder ein Spiel starten oder Begriffe eintragen.</p>
-        <p class="description">
-          Es sind bereits <span id="begriffe-anzahl">0</span> Begriffe von Nutzern eingetragen. Du kannst hier auch Begriffe eintragen.
-        </p>
-      </section>
-
-      <section class="middle-section">
-        <!-- Hier können Informationen, Spielstatus oder Anleitungen stehen -->
-      </section>
-
-      <section class="bottom-section">
-        <!-- Buttons und Eingabefelder -->
-        <div class="slot">
-          <a href="html/spiel/auswahl-spielmodus.html"><button class="btn-link" title="Auswahl Spielmodus">Scharade spielen</button></a>
-        </div>
-        <div class="slot">
-          <a href="html/begriff-eintragen.html"><button class="btn-link" title="Begriffe eintragen">Begriffe eintragen</button></a>
-        </div>
-      </section>
-
-    </main>
-
-    <footer class="app-footer">
-      <p>Made with lots of Swiss Chocolate</p>
-      <p>© 2026 by HappyLight</p>
-      <a href="/html/datenschutz.html">Datenschutz</a>
-    </footer>
-    
-  </div>
-
-  <script>
-    // Zahl der Anzahl Begriffe laden, 1x pro Tag
-    document.addEventListener('DOMContentLoaded', async () => {
-      const anzahlSpan = document.getElementById('begriffe-anzahl');
-      if (!anzahlSpan) return;
-
-      const LOCAL_KEY = 'begriffe_anzahl_cache_v1';
-      let anzahl = 0;
-      let needsFetch = true;
-
-      // 1) Versuche, den Wert aus dem Cache (für heute) zu laden
-      try {
-        const cache = JSON.parse(localStorage.getItem(LOCAL_KEY));
-        const heute = new Date().toISOString().slice(0, 10); // z.B. "2026-03-16"
-
-        if (cache && cache.date === heute && typeof cache.anzahl === 'number') {
-          anzahl = cache.anzahl;
-          needsFetch = false;
-        }
-      } catch (e) {
-        // Wenn localStorage kaputt ist / JSON fehlerhaft, einfach neu fetchen
-      }
-
-      // 2) Nur wenn nötig, einmal pro Tag vom Server holen
-      if (needsFetch) {
-        try {
-          const res = await fetch('/api/begriffe/count.php');
-          if (!res.ok) throw new Error('Netzwerkfehler');
-
-          const data = await res.json();
-          if (data.status === 'success' && typeof data.anzahl === 'number') {
-            anzahl = data.anzahl;
-            // Im Cache für heute speichern
-            localStorage.setItem(
-              LOCAL_KEY,
-              JSON.stringify({
-                date: new Date().toISOString().slice(0, 10),
-                anzahl,
-              }),
-            );
-          } else {
-            console.error('Unerwartete Antwort für Begriffsanzahl:', data);
-          }
-        } catch (err) {
-          console.error('Fehler beim Laden der Begriffsanzahl:', err);
-        }
-      }
-
-      // 3) Zahl ins DOM schreiben (egal ob aus Cache oder frisch geladen)
-      anzahlSpan.textContent = anzahl.toString();
-    });
-  </script>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Scharade Spiel by HappyLight</title>
+    <meta
+      name="description"
+      content="Willkommen zum Scharade Spiel! Starte ein Spiel oder trage eigene Begriffe in die Datenbank ein."
+    />
+    <meta property="og:title" content="Scharade Spiel by HappyLight" />
+    <meta
+      property="og:description"
+      content="Scharade spielen und Begriffe eintragen — Made with lots of Swiss Chocolate."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icon/favicon.svg" />
+    <link rel="apple-touch-icon" href="./assets/icon/favicon.svg" />
+    <script type="module" crossorigin src="./js/index-BhAOBZo3.js"></script>
+    <link rel="stylesheet" crossorigin href="./css/index-BAtfGGhl.css">
+  </head>
+  <body class="theater-backdrop text-[#FAFAFA] antialiased selection:bg-[#559560] selection:text-white">
+    <div id="root"></div>
+  </body>
 </html>

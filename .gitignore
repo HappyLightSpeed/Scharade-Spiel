@@ -1,9 +1,12 @@
 .vscode/
 .DS_Store
 .Trashes
+.htaccess
 *.zip
 config.php
 configBegriff.php
 index.php
 db.php
 Original Vorhang Theater - Foto von DJ Paine auf Unsplash.jpg
+.cursor/
+todo

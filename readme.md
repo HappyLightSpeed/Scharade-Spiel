@@ -45,12 +45,13 @@ Willkommen zur **Scharade WebApp** – einer Plattform, um Begriffe für das The
 
 ## 🧰 Verwendete Tools
 
-- **Visual Studio Code** – Code Editor  
-- **FileZilla** – FTP-Client  
-- **PHP** – Backend  
-- **MySQL** – Datenbank  
-- **JavaScript** – Frontend-Logik  
-- **HTML/CSS** – Struktur & Design  
+- **Visual Studio Code** – Code Editor
+- **Cursor** - Code Editor
+- **FileZilla** – FTP-Client
+- **PHP** – Backend
+- **MySQL** – Datenbank
+- **JavaScript** – Frontend-Logik
+- **HTML/CSS** – Struktur & Design
 
 ---
 
@@ -83,11 +84,6 @@ Willkommen zur **Scharade WebApp** – einer Plattform, um Begriffe für das The
 
 ## 🤖 Einsatz von KI
 
-**ChatGPT 4.0o** war ein zentrales Werkzeug bei der Entwicklung.
-
-**Beispielprompt:**  
-> „Schreibe eine PHP-Funktion, die einen neuen Begriff in die Datenbank einträgt. Dabei soll geprüft werden, ob alle Felder ausgefüllt sind.“
-
 **Genutzte Funktionen:**
 
 - PHP- und SQL-Skripte schreiben
@@ -95,7 +91,6 @@ Willkommen zur **Scharade WebApp** – einer Plattform, um Begriffe für das The
 - Features schrittweise umsetzen
 - Konzepte und Code erklären lassen
 
-Trotz KI war eigenes Verständnis entscheidend – nicht alles funktioniert auf Anhieb.
 
 ---
 
@@ -111,5 +106,4 @@ Trotz KI war eigenes Verständnis entscheidend – nicht alles funktioniert auf 
 
 ## 📄 Lizenz
 
-Dieses Projekt steht unter der [MIT Lizenz](https://opensource.org/licenses/MIT).  
-Die Nutzung ist kostenlos für private und nicht-kommerzielle Zwecke.
+Copyright by HappyLight
