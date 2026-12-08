@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./src/assets/icon/favicon.svg" alt="Happy Scharade Logo" width="140">
+  <img src="./assets/icon/favicon.svg" alt="Happy Scharade Logo" width="140">
 </p>
 
 # 🎭 Happy Scharade
