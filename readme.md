@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./assets/bilder/Logo%20Happy%20Scharade%20V1%20white.svg" alt="Scharade Logo" width="150">
+  <img src="./src/assets/icon/favicon.svg" alt="Happy Scharade Logo" width="140">
 </p>
 
-# 🎭 Scharade WebApp
+# 🎭 Happy Scharade
 
-Willkommen zur **Scharade WebApp** – einer Plattform, um Begriffe für das Theaterspiel Scharade zu erhalten. <br>
-🔗 [Zur Website](https://scharade.happyscharade.ch)
+Willkommen bei **Happy Scharade** – einer mobilen WebApp für das klassische Gesellschafts- und Theaterspiel Scharade, optimiert für schnelle Runden am Handy und gemeinsame Spielabende. <br>
+🔗 [Zur Live-WebApp](https://scharade.happyscharade.ch)
 
 ---
 
@@ -14,96 +14,60 @@ Willkommen zur **Scharade WebApp** – einer Plattform, um Begriffe für das The
 - [🎯 Ziel der WebApp](#-ziel-der-webapp)
 - [✨ Features](#-features)
 - [🧰 Verwendete Tools](#-verwendete-tools)
-- [📚 Learnings](#-learnings)
-- [🐞 Herausforderungen](#-herausforderungen)
-- [🤖 Einsatz von KI](#-einsatz-von-ki)
-- [📎 Externe Quellen](#-externe-quellen)
+- [🚀 Hosting & Lokaler Start](#-hosting--lokaler-start)
 - [📄 Lizenz](#-lizenz)
 
 ---
 
 ## 🎯 Ziel der WebApp
 
-> Scharade ist ein Spiel, bei dem Begriffe pantomimisch dargestellt und erraten werden.  
-> Damit das auch spontan, ortsunabhängig und ohne Vorbereitung möglich ist, habe ich eine WebApp entwickelt, in der man Begriffe speichern, abrufen und direkt verwenden kann.
+**Happy Scharade** Spieler können direkt im Browser auf dem Smartphone oder Laptop eine Runde starten, aus 20 Themenkategorien wählen oder im Team gegeneinander antreten.
+
+Gleichzeitig wächst die Datenbank mit der Community: Registrierte Nutzer können eigene Begriffe einreichen und ihre eigenen Einträge bleiben dabei verborgen für alle anderen.
 
 ---
 
 ## ✨ Features
 
-- ✅ Registrierung und Login
-- ➕ Begriffe zur Datenbank hinzufügen
-- 🗂️ Kategorien auswählen:
-  - Eine oder mehr
-  - Keine Auswahl = alle Kategorien
-- 🔀 Zufällige Begriffe abrufen (Autor wird auch angezeigt)
-- 🎮 Spielmodi:
-  - Freies Spiel
-  - Weitere geplant (z. B. Zeitmodus, Teams, Extras)
+### 🎮 Drei Spielmodi
+- **Freies Spielen (Endlos)**: Entspanntes Raten
+- **Zeitangriff (Countdown)**: Runden auf Zeit (30, 45, 60, 90 oder 120 Sekunden) inklusive Pause-Sichtschutz und optionalen Sound-Signalen.
+- **Team Kampf (2 Teams · Stoppuhr)**: Zwei Teams mit Teamnamen tragen im Team Begriffe ein (gemeinsam auf einem Gerät oder per 6-stelligem Session-Code auf mehreren Handys) und lösen anschliessend die Wörter des gegnerischen Teams auf Zeit.
+- **Pool**: Schreibe Begriffe auf, es werden nur diese angezeigt. 
+
+### 📱 Bühne & Bedienung
+- **Ablenkungsfreie Spielbühne**: Grosse, automatisch skalierende Typografie für lange deutsche Wörter und ergonomische Buttons in der unteren Daumenzone.
+- **Fehltipp- & Spoiler-Schutz**: Kurze Sperrzeit beim Erscheinen neuer Begriffe, Inline-Bestätigung beim Überspringen und Verdecken des aktuellen Wortes bei Pause.
+- **20 Kategorien & Schwierigkeitsfilter**: Von *Alltag & Haushalt* und *Tiere* bis *Anime & Manga* – inklusive gemeinsamer 1–3-Sterne-Schwierigkeitsbewertung.
+
+### ✍️ Begriffe, Konten & Schweizer Rechtschreibung
+- **Vertrauliche Begriffseinreichung**: Du siehst im Bereich *Begriffe eintragen* ausschliesslich deine eigenen Begriffe, während die Spiele auf den gesamten aktiven Pool zugreifen.
+- **Lokale Schweizer Rechtschreibprüfung**: Neue Begriffe werden ohne externe API lokal gegen ein Schweizer Wörterbuch (`de-ch`) sowie die konsequente `ss`-Regel (kein `ß`) geprüft; Admins können Hinweise direkt im Profil prüfen.
+- **Sichere Kontoverwaltung**: Registrierung mit AGB-Bestätigung, Wortfilter gegen Duplikate und unangemessene Begriffe, Feedback-Formular mit Bild-/Video-Upload sowie Kontolöschung wahlweise mit Löschen oder Anonymisieren eigener Begriffe.
 
 ---
 
 ## 🧰 Verwendete Tools
 
-- **Visual Studio Code** – Code Editor
-- **Cursor** - Code Editor
-- **FileZilla** – FTP-Client
-- **PHP** – Backend
-- **MySQL** – Datenbank
-- **JavaScript** – Frontend-Logik
-- **HTML/CSS** – Struktur & Design
+- **Frontend & Design**: React 19, TypeScript, Vite, Tailwind CSS, Motion, Lucide Icons & selbstgehostete Variable Fonts (*Lexend*, *Plus Jakarta Sans*, *JetBrains Mono*)
+- **Live-Webhosting**: PHP 8 (PDO) + MariaDB + lokales Schweizer Wörterbuch (`de-ch`) ohne Abhängigkeit von externen KI- oder Sprach-APIs
+- **Lokale Entwicklung & Tests**: Node.js, Express, SQLite (`better-sqlite3`), `nspell` & Vitest
 
 ---
 
-## 📚 Learnings
+## 🚀 Hosting & Lokaler Start
 
-- JavaScript, PHP und SQL im Zusammenspiel zu nutzen, war ein grosser Lernschritt.
-- Ich habe durch KI gelernt, wie man API-Endpunkte erstellt und Daten sicher verarbeitet.
-- Die Organisation von Begriffen über Kategorien hat mein Verständnis für Datenbankstrukturen vertieft und was man darauf achten muss.
-
----
-
-## 🐞 Herausforderungen
-
-- 🔁 **Wiederholtes Einfügen von Code in ChatGPT**  
-  Besonders bei vielen zusammenhängenden Dateien wurde es mühsam, alle relevanten Abschnitte bereitzustellen.
-
-- 📂 **Komplexe Dateistruktur & Pfadangaben**  
-  Das korrekte Verlinken von Dateien und Ressourcen wurde bei wachsender Projektstruktur zunehmend fehleranfällig.
-
-- ♻️ **Änderungen in bestehenden JS- und PHP-Dateien**  
-  Anpassungen an früher geschriebenem Code führten oft zu unerwarteten Seiteneffekten und erforderten erneutes Testen.
-
-- 🗃️ **Probleme mit LocalStorage**  
-  Beim Zwischenspeichern ausgewählter Kategorien wurden Daten teils nicht korrekt übernommen oder beim Laden ignoriert.
-
-- 🐞 **Intensives Bugtesting erforderlich**  
-  Häufige Kontrollläufe waren notwendig, um Fehler in Logik und UI zu entdecken und zu beheben.
-
----
-
-## 🤖 Einsatz von KI
-
-**Genutzte Funktionen:**
-
-- PHP- und SQL-Skripte schreiben
-- Fehler analysieren und beheben
-- Features schrittweise umsetzen
-- Konzepte und Code erklären lassen
+### Live auf eigenem Webhost (PHP + MariaDB)
+1. **Paket exportieren**: In der lokalen Vorschau im Tab *Export (VSC / Cursor)* das fertige **Website-Upload-Paket (PHP + MariaDB)** herunterladen.
+2. **MariaDB einrichten**: Die enthaltene Datei `database/schema_mariadb.sql` in phpMyAdmin importieren.
+3. **Datenbank verbinden**: Deine `config.php` mit PDO-Verbindung (`$pdo`) im Hauptverzeichnis oder unter `api/config.php` ablegen (Vorlage: `api/config.example.php`). Aus Sicherheitsgründen gehört `config.php` nicht ins Repository.
+4. **Dateien hochladen & Admin festlegen**: Den Inhalt des Pakets (`index.html`, `css/`, `js/`, `assets/`, `api/`, `.htaccess`) per SFTP hochladen, die Website öffnen und beim ersten Klick auf **Login** das Admin-Konto anlegen.
 
 
----
-
-## 📎 Externe Quellen
-
-- [Markdown Guide](https://www.markdownguide.org/)
-- [MDN Web Docs – JavaScript](https://developer.mozilla.org/de/docs/Web/JavaScript)
-- [PHP Dokumentation](https://www.php.net/docs.php)
-- [MySQL Handbuch](https://dev.mysql.com/doc/)
-- [Semantic UI Dokumentation](https://semantic-ui.com/introduction/getting-started.html)
+> Weiterführende technische Informationen zu Datenbankstruktur, Endpunkten und Architektur findest du in [TECHNICAL.md](./TECHNICAL.md).
 
 ---
 
 ## 📄 Lizenz
 
-Copyright by HappyLight
+**Copyright © HappyLight** · Entwickelt für **Happy Scharade** ([scharade.happyscharade.ch](https://scharade.happyscharade.ch)).
